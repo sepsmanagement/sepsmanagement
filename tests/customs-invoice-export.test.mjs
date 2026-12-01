@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../operations/customs/app.js',import.meta.url),'utf8');
+const ctx=vm.createContext({});vm.runInContext(source.slice(source.indexOf('function invoiceExportPolicy('),source.indexOf('function validate()')),ctx);
+const mismatch='Goods line values must match the verified invoice goods total.';
+const invoice='invoice.pdf: printed invoice grand total does not reconcile with extracted subtotal/charges/payments.';
+test('one to three invoice reconciliation errors permit export and retain the original messages',()=>{for(let n=1;n<=3;n++){const issues=[mismatch,...Array(n-1).fill(invoice)],r=ctx.invoiceExportPolicy(issues);assert.equal(r.errors.length,0);assert.deepEqual(Array.from(r.invoiceErrors),issues);}});
+test('four invoice errors block export',()=>{const r=ctx.invoiceExportPolicy([mismatch,invoice,invoice,invoice]);assert.equal(r.errors.length,4);assert.equal(r.invoiceErrors.length,0);});
+test('unrelated and malformed-value errors remain blocking even alongside allowed invoice discrepancies',()=>{const issues=['Customer name is required.','Line 1: enter a USD line amount with at most 2 decimal places.','No invoice goods were confidently identified.','invoice.pdf: foreign currency detected; a documented conversion is needed, not an assumed USD value.'];const r=ctx.invoiceExportPolicy([invoice,...issues]);assert.deepEqual(Array.from(r.errors),issues);assert.equal(r.invoiceErrors.length,1);});
