@@ -59,3 +59,11 @@ Built for SEPS Management B.V. · St. Eustatius, Caribbean Netherlands
 The receiving workspace is at `/operations/`. Follow [Supabase setup](supabase/SETUP.md) before launch. It uses invite-only staff accounts, server-enforced receiving counts, shared session history, and PDF reports. The public website remains static on GitHub Pages.
 
 Staff access is shared directly with the team and is not linked in the public site navigation or footer. The operations pages include noindex metadata; login and database rules enforce access.
+
+## Staff customs desk
+
+Unlisted entry: `https://sepsmanagement.com/operations/customs/`. This route is absent from public navigation and declares `noindex,nofollow,noarchive`. Invited active `seps_staff` accounts sign in explicitly using the existing in-memory Supabase client. The static app shell and code are public, as with the scanner; invoices and generated XML remain in the user's tab.
+
+`supabase/functions/customs-api` verifies each user through `auth.getUser(token)`, then reads the caller's active membership under RLS. It provides allowlisted Tropical PDF retrieval and public USITC chapter research. It never trusts browser staff IDs, editable user metadata, or a client service-role key. `verify_jwt=false` is intentional: the function performs its own ES256-compatible authentication and membership checks, including when called directly. No schema/storage changes are required.
+
+XML downloads use local Blob URLs in the standalone website. Linked HTML invoices expose separate PDF downloads for attaching through ASYCUDA. Documents are not submitted to ASYCUDA automatically. The private ChatGPT test desk remains a separate deployment.
