@@ -9,3 +9,5 @@
 .classification-note{display:block;font-size:.875rem;max-width:18rem;line-height:1.35;margin:.5rem 0;color:#355249}
 
 #checks .check-section{list-style:none;font-weight:700;margin:1rem 0 .4rem;color:#173d31}
+
+.invoice-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.invoice-comparison>div{border:1px solid var(--border);border-radius:12px;background:#f4f8f6;padding:1rem}.invoice-comparison span{display:block;font-size:1rem;color:var(--muted)}.invoice-comparison strong{display:block;font-size:1.75rem;color:var(--ink);font-variant-numeric:tabular-nums}
