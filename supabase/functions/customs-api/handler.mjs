@@ -1,3 +1,4 @@
+import {exchangeRate} from './exchange.mjs';
 import {researchItem,carrierDocument} from './service.mjs';
 const origins=new Set(['https://sepsmanagement.com','https://www.sepsmanagement.com']),rates=new Map();
 export function createHandler(authorize,fetcher=fetch){return async request=>{
@@ -14,6 +15,7 @@ export function createHandler(authorize,fetcher=fetch){return async request=>{
  const action=new URL(request.url).pathname.split('/').pop();
  try{const raw=await request.text();if(raw.length>50000)return respond({error:'Request is too large.'},413);
  if(action==='carrier-document'){const trusted=new Request('https://sepsmanagement.com/api/carrier-document',{method:'POST',headers:{'oai-authenticated-user-id':identity.userId,'origin':'https://sepsmanagement.com','content-type':'application/json'},body:raw}),result=await carrierDocument(trusted,fetcher),out=new Headers(result.headers);for(const [k,v] of Object.entries(headers))out.set(k,v);return new Response(result.body,{status:result.status,headers:out});}
+ if(action==='exchange-rate')return respond(await exchangeRate(JSON.parse(raw),fetcher));
  if(action!=='research')return respond({error:'Not found.'},404);
  const body=JSON.parse(raw);if(!Array.isArray(body.items)||!body.items.length||body.items.length>100)return respond({error:'Provide 1–100 product descriptions.'},422);
  const items=body.items.map((r,index)=>{if(typeof r.description!=='string'||!r.description.trim())throw Error('Invalid product description.');return {index,description:r.description.slice(0,400)};}),results=new Array(items.length);let next=0;async function worker(){while(next<items.length){const item=items[next++];results[item.index]={itemIndex:item.index,...await researchItem(item.description,fetcher)};}}await Promise.all(Array.from({length:Math.min(3,items.length)},worker));return respond({results});
