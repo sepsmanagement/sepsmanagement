@@ -18,6 +18,6 @@ export function createHandler(authorize,fetcher=fetch){return async request=>{
  if(action==='exchange-rate')return respond(await exchangeRate(JSON.parse(raw),fetcher));
  if(action!=='research')return respond({error:'Not found.'},404);
  const body=JSON.parse(raw);if(!Array.isArray(body.items)||!body.items.length||body.items.length>100)return respond({error:'Provide 1–100 product descriptions.'},422);
- const items=body.items.map((r,index)=>{if(typeof r.description!=='string'||!r.description.trim())throw Error('Invalid product description.');return {index,description:r.description.slice(0,400)};}),results=new Array(items.length);let next=0;async function worker(){while(next<items.length){const item=items[next++];results[item.index]={itemIndex:item.index,...await researchItem(item.description,fetcher)};}}await Promise.all(Array.from({length:Math.min(3,items.length)},worker));return respond({results});
+ const items=body.items.map((r,index)=>{if(typeof r.description!=='string'||!r.description.trim())throw Error('Invalid product description.');return {index,description:r.description.slice(0,1000)};}),results=new Array(items.length);let next=0;async function worker(){while(next<items.length){const item=items[next++];results[item.index]={itemIndex:item.index,...await researchItem(item.description,fetcher)};}}await Promise.all(Array.from({length:Math.min(3,items.length)},worker));return respond({results});
  }catch(error){return respond({error:error.message||'Request failed.'},422);}
 };}
