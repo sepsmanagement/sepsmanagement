@@ -13,3 +13,5 @@
 .invoice-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.invoice-comparison>div{border:1px solid var(--border);border-radius:12px;background:#f4f8f6;padding:1rem}.invoice-comparison span{display:block;font-size:1rem;color:var(--muted)}.invoice-comparison strong{display:block;font-size:1.75rem;color:var(--ink);font-variant-numeric:tabular-nums}
 
 #commodity-search-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}#commodity-search-form label{flex:1;min-width:220px}#commodity-search-result h3{font-variant-numeric:tabular-nums}#commodity-search-result .research-link{display:inline-block;margin:8px 16px 8px 0}#commodity-search-result button{display:block;margin-top:12px}
+
+.workflow-segments{flex-wrap:wrap}.workflow-segments button{min-width:145px}#direct-clearance{margin-bottom:16px}
