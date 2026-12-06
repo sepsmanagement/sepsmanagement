@@ -1,6 +1,7 @@
 /* Shared, object-first goods identification. Attributes and compatibility text do not replace the article. */
 (()=>{
  const rules=[
+  {family:'printed-banner',test:/\bbanners?\b/i,when:t=>!/fabric|textile|woven|knitted|flag/i.test(t),marks:'Banner',description:'Printed banner',heading:'4911',chapter:'49',bestFit:true,assumption:'Print-shop banner treated as printed matter. Review material if it is a textile flag or fabric banner.'},
   {family:'money-counter',test:/money counter|cash counter|banknote counter|bill counter/i,marks:'Money Counter',description:'Banknote counting machine',heading:'8472',chapter:'84'},
   {family:'ornament-wire-hooks',test:/ornament hooks?|ornament hangers?/i,marks:'Ornament Hooks',description:'Ornament hanging hooks',heading:'7326',chapter:'73',bestFit:true,assumption:'Bendable ornament hanging hooks treated as steel-wire articles, rather than the ornaments themselves; confirm if plastic.'},
   {family:'plastic-adhesive-hooks',test:/Command.*utility hooks?|plastic.*(?:adhesive|wall|utility) hooks?/i,marks:'Utility Hooks',description:'Plastic adhesive utility hooks',heading:'3926',chapter:'39',productSource:'https://www.walmart.com/ip/602901403'},

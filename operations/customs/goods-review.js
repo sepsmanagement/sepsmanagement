@@ -2,6 +2,7 @@
 (()=>{
  const clean=s=>String(s||'').normalize('NFKC').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[’]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s*[~]+\s*/g,' ').replace(/\s+/g,' ').trim();
  const phrases=[
+  /\bbanners?\b/i,
   /money counter machine/i,/counterfeit bill detectors?/i,/christmas wreath/i,/christmas (?:hanging )?ornaments?/i,/tree ornament set/i,/coffee ornaments?/i,/ornament hooks?/i,/adhesive hooks?/i,/utility hooks?/i,/travel hoodies?/i,/travel sweatpants/i,
   /candle warmer lamp/i,/coffee mug warmer/i,/electric cup warmer/i,/induction speaker/i,/bluetooth speaker/i,/laundry bags?/i,/(?:floor |wall |full length )?mirrors?/i,
   /lens cap/i,/camera lens/i,/microphone stands?/i,/keyboard covers?/i,/keyboard cases?/i,
