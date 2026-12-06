@@ -15,3 +15,4 @@
 #commodity-search-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}#commodity-search-form label{flex:1;min-width:220px}#commodity-search-result h3{font-variant-numeric:tabular-nums}#commodity-search-result .research-link{display:inline-block;margin:8px 16px 8px 0}#commodity-search-result button{display:block;margin-top:12px}
 
 .workflow-segments{flex-wrap:wrap}.workflow-segments button{min-width:145px}#direct-clearance{margin-bottom:16px}
+.doc{flex-wrap:wrap}.doc>details{flex-basis:100%;padding-top:6px}.doc>details>summary{cursor:pointer;color:var(--green);font-weight:600}.doc>details>.grid{margin:16px 0}.doc>details>label{display:block;margin-top:14px}.doc>details>p{color:var(--muted);font-size:13px}
