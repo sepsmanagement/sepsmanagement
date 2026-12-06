@@ -1,6 +1,10 @@
 /* Shared, object-first goods identification. Attributes and compatibility text do not replace the article. */
 (()=>{
  const rules=[
+  {family:'electrothermic-warmer',test:/candle warmer|wax melt warmer|(?:coffee|mug|cup|beverage)\s+(?:mug\s+)?warmer/i,marks:'Electric Warmer',description:'Domestic electric warming appliance',heading:'8516',chapter:'85',bestFit:true,assumption:'Domestic electrothermic appliance selected by its heating function; lamp-shaped wax warmers are not textile goods.'},
+  {family:'loudspeaker',test:/\b(?:bluetooth|induction|wireless) speaker\b/i,when:t=>!/speaker (?:case|cover|stand|bracket|mount|cable)/i.test(t),marks:'Speaker',description:'Loudspeaker',heading:'8518',chapter:'85'},
+  {family:'glass-mirror',test:/\bmirrors?\b/i,when:t=>/glass|full (?:length|body)|floor mirror|wall mirror/i.test(t)&&!/vanity (?:desk|table)|dressing table/i.test(t),marks:'Mirror',description:'Glass mirror',heading:'7009',chapter:'70'},
+  {family:'laundry-bag',test:/\blaundry bags?\b/i,marks:'Laundry Bag',description:'Laundry storage bag',heading:'6307',chapter:'63',bestFit:true,assumption:'Washable dirty-clothes laundry bag treated as a made-up textile article; confirm material if not textile.'},
   {family:'boxer-briefs',test:/boxer briefs?|boxers/i,marks:'Boxer Briefs',description:'Boxer briefs',heading:'6107',chapter:'61',bestFit:true,assumption:'Elastic boxer briefs treated as knitted underwear; verify if woven.'},
   {family:'apparel-set',test:/camisole top.*skirt|skirt.*piece set|cropped shirt.*co[- ]ord/i,marks:'Clothing Set',description:'Clothing set',heading:'6204',chapter:'62',bestFit:true,assumption:'Woven outerwear set selected as best fit; fabric construction is not specified.'},
 
