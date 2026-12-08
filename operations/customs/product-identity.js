@@ -1,6 +1,8 @@
 /* Shared, object-first goods identification. Attributes and compatibility text do not replace the article. */
 (()=>{
  const rules=[
+  {family:'washing-machine',test:/washing machine|(?:front|top) load washer/i,marks:'Washing Machine',description:'Household or laundry-type washing machine',heading:'8450',chapter:'84'},
+  {family:'laundry-dryer',test:/front load electric dryer|(?:clothes|tumble) dryer/i,marks:'Electric Dryer',description:'Laundry drying machine',heading:'8451',chapter:'84'},
   {family:'electric-can-opener',test:/electric can opener/i,marks:'Can Opener',description:'Domestic electric can opener',heading:'8509',chapter:'85'},
   {family:'domestic-electrothermic',test:/panini maker|slow cooker|egg cooker|popcorn maker|electric (?:hot air )?popper/i,marks:'Cooking Appliance',description:'Domestic electric cooking appliance',heading:'8516',chapter:'85'},
   {family:'electric-food-preparation',test:/electric (?:garlic chopper|peeler)|mini food processor/i,marks:'Food Preparation Appliance',description:'Domestic electric food preparation appliance',heading:'8509',chapter:'85'},
