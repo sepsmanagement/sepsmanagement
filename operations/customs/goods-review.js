@@ -2,6 +2,7 @@
 (()=>{
  const clean=s=>String(s||'').normalize('NFKC').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[’]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s*[~]+\s*/g,' ').replace(/\s+/g,' ').trim();
  const phrases=[
+  /braiding hair/i,/hair extensions?/i,
   /front load washer/i,/electric dryer/i,/tumble dryer/i,
   /cuticle nippers?/i,/billiard cone chalk/i,/yoga ball/i,/playstation dual\s*sense/i,
   /bedroom set/i,/storage cabinet/i,/electric can opener/i,/can opener/i,/handbags?/i,/hobo bags?/i,/\bpurses?\b/i,/cotton towel set/i,/towel set/i,/laundry baskets?/i,/panini maker/i,/tire inflator/i,/ceiling fan/i,/remote control/i,/steam cleaner/i,/glass measuring cups?/i,/measuring cups?/i,/oil diffuser/i,/popcorn maker/i,/electric peeler/i,/strawberry slicer/i,/meat shredder/i,/meat chopper/i,/egg cooker/i,/electric spin scrubber/i,/knife block set/i,/kitchen knife set/i,/knife set/i,/slow cooker/i,/toilet brush/i,/garlic chopper/i,/under cabinet lighting/i,/rechargeable flashlights?/i,/\bvacuum\b/i,/christmas bow/i,/foil candy wrappers?/i,/gift boxes?/i,/guest book card/i,/\btiara\b/i,/card box/i,/\bcaramels\b/i,/\bbuttermints\b/i,/champagne flutes/i,

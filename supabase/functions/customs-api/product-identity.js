@@ -1,6 +1,7 @@
 /* Shared, object-first goods identification. Attributes and compatibility text do not replace the article. */
 (()=>{
  const rules=[
+  {family:'synthetic-hair-extensions',test:/synthetic.*(?:braiding hair|hair extensions)|(?:braiding hair|hair extensions).*synthetic/i,marks:'Braiding Hair',description:'Synthetic hair extensions',heading:'6704',chapter:'67'},
   {family:'washing-machine',test:/washing machine|(?:front|top) load washer/i,marks:'Washing Machine',description:'Household or laundry-type washing machine',heading:'8450',chapter:'84'},
   {family:'laundry-dryer',test:/front load electric dryer|(?:clothes|tumble) dryer/i,marks:'Electric Dryer',description:'Laundry drying machine',heading:'8451',chapter:'84'},
   {family:'electric-can-opener',test:/electric can opener/i,marks:'Can Opener',description:'Domestic electric can opener',heading:'8509',chapter:'85'},
