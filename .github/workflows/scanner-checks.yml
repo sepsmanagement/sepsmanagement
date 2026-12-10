@@ -21,4 +21,5 @@ jobs:
       - run: npm test
       - run: npx playwright-core install --with-deps chromium
       - run: npm run test:customs:browser
+      - run: sudo apt-get install -y poppler-utils
       - run: npm run test:commissions:browser
