@@ -6,9 +6,9 @@ Private staff page: `/operations/commissions/`. The public website has no naviga
 
 Enter a unique invoice number, import a text-readable Tropical manifest PDF, and review the B/L ledger. The reader adds CF across package lines and page breaks for each B/L. Review any manifest warnings. Container descriptions identify FCL; enter its total freight manually. Every detected FCL appears, including carrier cargo: exclude a row explicitly when it is not billable.
 
-LCL freight bands: up to 1 CF $25; through 5 $35; through 15 $75; through 25 $90; through 39 $125; above 39, exact CF × $5. LCL commission is 2%; FCL commission is 5%. Monetary calculations use integer cents and round half up. ABB is 4% of each commission and agency fee, rounded per invoice line; the invoice identifies each taxable line and shows ABB separately.
+LCL freight bands: up to 1 CF $25; through 5 $35; through 15 $75; through 25 $90; through 39 $125; above 39, exact CF × $5. LCL commission is 2%; FCL commission is 5%. LCL rows can use CF bands or a manually entered total freight amount. Manual LCL freight does not require CF. Use Add B/L for shipments absent from the manifest. Monetary calculations use integer cents and round half up. ABB is 4% of each commission, agency fee, chassis rental, unstuffing fee and warehouse rental, rounded per invoice line; the invoice identifies each taxable line and shows ABB separately.
 
-Fixed amounts: inward/outward agency $1,600; customs agency $400; stevedoring $500; 11 chassis × $22.50 per week; LCL unstuffing $250; warehouse $150 per week. Rental weeks are independently editable. Stevedoring, rentals, unstuffing and additional company/invoice charges are pass-through amounts without ABB.
+Fixed amounts: inward/outward agency $1,600; customs agency $400; stevedoring $500; 11 chassis × $22.50 per week; LCL unstuffing $250; warehouse $150 per week. Rental weeks are independently editable. Stevedoring and additional company/invoice charges are pass-through amounts without ABB.
 
 Tuesday arrivals derive from TE1802 = November 3, 2026, with two voyage numbers per week. TE1806 therefore arrives November 17, 2026. An unsupported odd-number voyage is flagged rather than assigned a date.
 
