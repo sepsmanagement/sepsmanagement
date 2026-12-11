@@ -35,7 +35,7 @@ export function makeWaybill(row,{voyage,date,lineNumber}){
  tag('Voyage_number',v),tag('Date_of_departure',cleanDate(date)),tag('Bol_reference',containerCode),
  '<Customs_office_segment>'+choice('ST01','Gallows Bay')+'</Customs_office_segment>','</Identification_segment>',
  '<Bol_specific_segment>',tag('Line_number',id),'<Sub_line_number/>',tag('Status','MST'),
- '<Previous_document_reference>'+blank('null')+'</Previous_document_reference>',tag('Bol_Nature','23'),
+ '<Previous_document_reference><null/></Previous_document_reference>',tag('Bol_Nature','23'),
  '<Unique_carrier_reference>'+blank('null')+'</Unique_carrier_reference>',
  tag('Total_number_of_containers','1'),tag('Total_gross_mass_manifested',weight),tag('Volume_in_cubic_meters',volume),tag('Number_of_sub_bols','0'),
  '<Bol_type_segment>'+choice('002','Vrachtbrief (master bill of lading)')+'</Bol_type_segment>',
