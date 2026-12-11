@@ -22,6 +22,17 @@ function shippingDate(s){
  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
  return String(months.indexOf(m[1].toLowerCase().slice(0,3))+1).padStart(2,'0')+'/'+String(Number(m[2])).padStart(2,'0')+'/'+m[3].slice(-2);
 }
+function mergeNearLines(lines){
+ const merged=[];
+ for(const line of lines){
+  const prev=merged[merged.length-1];
+  if(prev && Math.abs(prev.y-line.y)<=3.6){
+   prev.words.push(...line.words);prev.words.sort((a,b)=>a.x-b.x);
+   prev.text=prev.words.map(w=>w.text).join(' ');
+  }else merged.push({y:line.y,words:[...line.words],text:line.text});
+ }
+ return merged;
+}
 const fresh = (reference,page) => ({
  reference,shipper:'',consignee:'',container:'',seals:[],shipments:[],descriptions:[],lines:[],
  sourcePages:[page],notes:[]
@@ -62,14 +73,14 @@ export function parseTropicalPages(pages) {
     if(!records.has(ref))records.set(ref,fresh(ref,page.page));
     current=records.get(ref);
     if(!current.sourcePages.includes(page.page))current.sourcePages.push(page.page);
-    const sh=ntext(line,0,.23,page.width).match(/\(SH\)\s*(.*)/i);
+    const sh=ntext(line,0,.21,page.width).match(/^\(SH\)\s*(.*)/i);
     if(sh && !current.shipper)current.shipper=tidy(sh[1]);
     cargo=null;
    }
    if(!current)continue;
-   const ship=ntext(line,0,.22,page.width).match(/\(SH\)\s*(.*)/i);
+   const ship=ntext(line,0,.21,page.width).match(/^\(SH\)\s*(.*)/i);
    if(ship && !current.shipper)current.shipper=tidy(ship[1]);
-   const consignee=ntext(line,0,.24,page.width).match(/\(CO\)\s*(.*)/i);
+   const consignee=ntext(line,0,.21,page.width).match(/^\(CO\)\s*(.*)/i);
    if(consignee && !current.consignee)current.consignee=tidy(consignee[1]);
    for(const m of text.matchAll(/\(CN\)\s*([A-Z]{4}\d{7})/gi)) {
     const cn=m[1].toUpperCase();
@@ -81,7 +92,7 @@ export function parseTropicalPages(pages) {
    if(/\bREEFER\b|\b40HC\b/i.test(text)&&!current.notes.includes('REEFER 40HC'))current.notes.push('REEFER 40HC');
 
    const found=pkgLine(line,page.width);
-   if(found) {cargo={...found,lb:null,cf:null,page:page.page};current.lines.push(cargo);}
+   if(found) {cargo={...found,lb:null,cf:null,page:page.page};current.lines.push(cargo);if(!current.sourcePages.includes(page.page))current.sourcePages.push(page.page);}
    const meas=measures(line,page.width);
    if((meas.lb!==null||meas.cf!==null) && cargo) {
     if(meas.lb!==null&&cargo.lb===null)cargo.lb=meas.lb;
@@ -118,7 +129,8 @@ export async function readManifest(file,onProgress=()=>{}) {
   for(let index=1;index<=pdf.numPages;index++){
    onProgress('Reading page '+index+' / '+pdf.numPages);
    const page=await pdf.getPage(index);
-   pages.push(spatialLines((await page.getTextContent()).items,page.getViewport({scale:1}),index));
+   const spatial=spatialLines((await page.getTextContent()).items,page.getViewport({scale:1}),index);
+   pages.push({...spatial,lines:mergeNearLines(spatial.lines)});
    page.cleanup();
   }
   return parseTropicalPages(pages);
