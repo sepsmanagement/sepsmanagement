@@ -7,7 +7,7 @@ const ntext = (line, lo, hi, width) => line.words.filter(w=>w.x>=lo*width && w.x
 
 function pkgLine(line,width) {
   const middle=ntext(line,.405,.65,width);
-  const match=middle.match(/(?:^|\s)(\d{1,4})\s+((?:BANDED\s+|SW\/|BLACK\/|BND\/|PLT\/|SW\/SKID|SW\/PLT)*\s*(?:CARTON|BAG|BOX|PIECE|UNIT|ENVELOPE|SKID|PALLET|DRUM|BALE|BUNDLE|CASE|PACKAGE|CRATE|SW\/SKID|SW\/PLT)[A-Z\/\-\s]*?\(S\))/i);
+  const match=middle.match(/(?:^|\s)(\d{1,4})\s+([A-Z][A-Z0-9\/\-\s]{0,45}\(S\))/i);
   return match ? {count:Number(match[1]),kind:tidy(match[2]).slice(0,60)} : null;
 }
 function measures(line,width) {
