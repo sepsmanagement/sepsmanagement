@@ -1,4 +1,4 @@
-import {money} from './engine.mjs?v=20261211-commissions-3';
+import {money} from './engine.mjs?v=20261211-commissions-4';
 export function dateLabel(value){const d=new Date(value+'T12:00:00Z');if(!value||!Number.isFinite(d.getTime()))return '—';const day=d.getUTCDate(),suffix=day%100>=11&&day%100<=13?'th':({1:'st',2:'nd',3:'rd'}[day%10]||'th');return d.toLocaleDateString('en-US',{month:'long',timeZone:'UTC'})+' '+day+suffix+', '+d.getUTCFullYear();}
 export function invoiceDisplayLines(doc){const basic=doc.lines.filter(l=>l.category!=='extra'),extras=doc.lines.filter(l=>l.category==='extra');return [...basic,{id:'abb-total',description:'ABB 4% - TAXABLE CHARGES',cents:doc.totals.abbCents,abbTotal:true},...extras];}
 export function createPdf(doc,logo){if(doc.status!=='ready'||doc.errors.length||doc.pending.length)throw Error('Complete the invoice checks before downloading or printing.');const {jsPDF}=globalThis.jspdf||{};if(!jsPDF)throw Error('The PDF writer has not loaded. Reload and try again.');const pdf=new jsPDF({unit:'mm',format:'a4',compress:true}),navy=[11,41,65],gold=[173,132,73],lineColor=[207,220,230],left=16,right=194,width=178;let y=0,rowIndex=0;
