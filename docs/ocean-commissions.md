@@ -47,6 +47,14 @@ The `seps_commission_analytics` view is a compact, read-only projection with `se
 Tests cover exact taxable bases, separate units, revisions and duplicated shipments, period boundaries, zero comparisons, missing measurements, customer gains/inactivity, CSV formula escaping, staff-only view access, report pagination, all chart types, exports, empty data and failed loads. Browser transport uses anonymous fixtures; the production database view was separately verified inside a rolled-back transaction.
 
 
+## ABB and accountant sheets
+
+The Data page has a separate **ABB, kept separate** panel. It uses the selected week/month/quarter/year and **invoice dates**, for all customers; the operational charts still use arrival dates. Monthly rows and the invoice ledger show SEPS income before ABB, pass-through charges, stored ABB and the total billed. Customer drill-down does not filter company-wide tax. This is tax billed on current completed invoices, with tax payments, credits and outstanding balances outside the program; it is not a paid/unpaid tax balance.
+
+**Download accountant sheet · CSV** exports a UTF-8 spreadsheet with period totals, monthly totals and one row per current invoice, including invoice date, arrival date, voyage and saved revision. **Download accountant sheet · PDF** provides the same accounting totals and invoice ledger as a printable document. The ordinary data PDF/CSV and printed page also show tax separately. ABB is never added to SEPS income.
+
+Tax is summed from the stored, individually rounded line amounts, checked against saved invoice subtotals, taxable bases, ABB and final totals. Missing dates or unreconciled amounts flag the affected report and prevent accountant exports from silently omitting invoices. No tax amount or invoice date is guessed. The read-only staff view exposes only reporting fields and stored tax totals; bank information and immutable history remain excluded.
+
 ## Monthly warehouse policy and automatic review
 
 The current policy charges 4% ABB on the $500 stevedoring base ($20). Warehouse rent is a single $600 base plus $24 ABB per billing month. The selected month defaults to the voyage arrival month. Include monthly warehouse rent can be unchecked; the warehouse line is omitted from the printed/PDF invoice when excluded. Legacy warehouseWeeks input is ignored by the current calculator.

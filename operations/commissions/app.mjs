@@ -1,5 +1,5 @@
 import {warehouseAvailability} from './warehouse.mjs?v=monthly-warehouse-1';
-import {initDataPage} from './data-page.mjs?v=data-current-invoices-1';
+import {initDataPage} from './data-page.mjs?v=accountant-abb-1';
 import {readPassThrough,mergePassThrough,releasePassThroughReader} from './pass-through.mjs?v=monthly-warehouse-1';
 import {calculate,money,arrivalDate,reviewInvoice,DEFAULT_SETTINGS,PASS_THROUGH_PRESETS} from './engine.mjs?v=monthly-warehouse-1';
 import {readManifest} from './manifest.mjs?v=monthly-warehouse-1';
