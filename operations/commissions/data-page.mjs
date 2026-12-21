@@ -1,6 +1,6 @@
-import {prepareData,buildReport,comparisonHistory,movePeriod,validDay,METRICS,metricText,change,reportCSV} from './analytics.mjs?v=20261211-commissions-data-1';
-import {drawChart,chartPNG} from './analytics-chart.mjs?v=20261211-commissions-data-1';
-import {dataPDF,dataFilename} from './analytics-report.mjs?v=20261211-commissions-data-1';
+import {prepareData,buildReport,comparisonHistory,movePeriod,validDay,METRICS,metricText,change,reportCSV} from './analytics.mjs?v=monthly-warehouse-1';
+import {drawChart,chartPNG} from './analytics-chart.mjs?v=monthly-warehouse-1';
+import {dataPDF,dataFilename} from './analytics-report.mjs?v=monthly-warehouse-1';
 const $=id=>document.getElementById(id),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function download(name,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};

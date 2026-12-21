@@ -1,4 +1,4 @@
-import {decimalUnits,money} from './engine.mjs?v=20261211-commissions-data-1';
+import {decimalUnits,money} from './engine.mjs?v=monthly-warehouse-1';
 const DAY=86400000,iso=d=>d.toISOString().slice(0,10),date=s=>new Date(s+'T12:00:00Z');
 export function validDay(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(date(s).getTime())&&iso(date(s))===s;}
 export const customerKey=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en-US');
@@ -11,7 +11,7 @@ export function movePeriod(kind,anchor,direction){const r=rangeFor(kind,anchor);
 export function change(current,previous){return {delta:current-previous,percent:previous===0?null:(current-previous)/previous*100,label:previous===0?(current?'New activity':'No change'):((current-previous)/previous*100>=0?'+':'')+((current-previous)/previous*100).toFixed(1)+'%'};}
 function containerCount(text){const matches=[...String(text??'').matchAll(/(\d+)\s*[x×]\s*>?\s*(?:20|40|45)\s*(?:HC|ST|GP|DC|DV|RF|RH|OT|FR|FT|HQ)\b/gi)];return matches.length?matches.reduce((n,m)=>sum(n,Number(m[1])),0):null;}
 const inRange=(s,r)=>s>=r.start&&s<=r.end;
-const categories={agency:'Agency fees',lcl:'LCL commissions',fcl:'FCL commissions',chassis:'Chassis rental',unstuffing:'LCL unstuffing',warehouse:'Warehouse rental'};
+const categories={agency:'Agency fees',lcl:'LCL commissions',fcl:'FCL commissions',chassis:'Chassis rental',unstuffing:'LCL unstuffing',warehouse:'Warehouse rental',stevedoring:'Stevedoring fees'};
 export function prepareData(records){
  const latest=new Map();for(const r of records){if(r.status&&r.status!=='ready')continue;const old=latest.get(r.id);if(!old||Number(r.revision)>Number(old.revision))latest.set(r.id,r);}
  const invoices=[],shipments=new Map(),charges=[],customers=new Map();let duplicates=0,invalid=0;
