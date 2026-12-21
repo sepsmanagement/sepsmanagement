@@ -1,4 +1,4 @@
-import {METRICS,metricText,pieParts} from './analytics.mjs?v=monthly-warehouse-1';
+import {METRICS,metricText,pieParts} from './analytics.mjs?v=data-current-invoices-1';
 const NS='http://www.w3.org/2000/svg',colors=['#0b4568','#b58b4e','#318779','#6976a7','#a25d69','#789549','#b87737','#497e9c','#8b7794'];
 const el=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;};
 const small=n=>Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n),short=s=>s.length>31?s.slice(0,28)+'…':s;

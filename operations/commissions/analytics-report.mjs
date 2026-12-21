@@ -1,4 +1,4 @@
-import {METRICS,metricText,change} from './analytics.mjs?v=monthly-warehouse-1';
+import {METRICS,metricText,change} from './analytics.mjs?v=data-current-invoices-1';
 export function dataFilename(report,ext){return 'SEPS_DATA_'+report.current.start+'_'+report.current.end+(report.customerName?'_'+report.customerName.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,70):'')+'.'+ext;}
 export function dataPDF(report,chart,{weekly=[],monthly=[]}={}){
  const {jsPDF}=globalThis.jspdf||{};if(!jsPDF)throw Error('The PDF writer has not loaded. Reload and try again.');const pdf=new jsPDF({unit:'mm',format:'a4',compress:true}),left=16,right=194,navy=[6,34,58];let y=18,tableHeader=null;

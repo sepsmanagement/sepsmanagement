@@ -32,7 +32,7 @@ Run `npm run check`, `npm test`, and `npm run test:commissions:browser`. Browser
 
 ## Data page
 
-The **Data** tab uses completed saved invoices, each invoice's current revision once. Reporting dates are arrival dates. On first opening it selects the month of the latest recorded arrival; week, month, quarter and year filters plus date and previous/next controls can change the selection. Comparison periods are the immediately preceding calendar period. Weeks run Monday–Sunday; month/year boundaries and leap years use UTC calendar dates.
+The **Data** tab uses completed saved invoices, each invoice's current revision once. It reloads current saved revisions whenever opened or returned to, and once per minute while visible. Existing period and customer selections are retained. Failed refreshes hide the report rather than displaying old figures. Reporting dates are arrival dates. On first opening it selects the month of the latest recorded arrival; week, month, quarter and year filters plus date and previous/next controls can change the selection. Comparison periods are the immediately preceding calendar period. Weeks run Monday–Sunday; month/year boundaries and leap years use UTC calendar dates.
 
 **SEPS earnings before ABB** sums `cents` only on saved lines with `taxable=true`. It excludes ABB itself and pass-through supplier charges, and includes the agency, commission, stevedoring, chassis, unstuffing and warehouse amounts actually billed with ABB. It does not recompute historical invoices under newer tax rules. Operating costs and payment receipts are not tracked, so this is billed earnings, not net accounting profit or cash collected.
 
