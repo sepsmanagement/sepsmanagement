@@ -4,7 +4,25 @@
  const hairAccessory=/\b(?:hairbrush(?:es)?|haircombs?|brush(?:es)?|combs?|shampoos?|conditioners?|dyes?|colourants?|colorants?|sprays?|oils?|dryers?|straighteners?|curlers?|adhesives?|glue|caps?|nets?|stands?|holders?|bonnets?)\b/i;
  const hairForm=/\b(?:bundles?|extensions?|wigs?|wefts?|weaves?|toupees?|toupées?|hairpieces?|hair[- ]pieces?)\b/i;
  const wearableHair=value=>{const article=hairProductPart(value);return !hairAccessory.test(article)&&hairForm.test(article);};
+ // A sanitary seat is classified by the seat's material, not by the word
+ // “seat” in the furniture heading or by a hinge/cover mentioned alongside it.
+ const sanitaryPrimary=value=>String(value||'').split(/\bfor\b|\bwith\b|\|/i)[0].replace(/[‐‑–—]/g,'-');
+ const wholeToiletSeat=value=>{const article=sanitaryPrimary(value).replace(/\bseats?\s+and\s+(?:covers?|lids?)\b/gi,'seat'),subject=article.split(/[,;]/).find(part=>/\b(?:toilet|lavatory|wc)[- ]+seats?\b/i.test(part))||article;return /\b(?:toilet|lavatory|wc)[- ]+seats?\b/i.test(subject)&&!/\b(?:seat[- ]+)?(?:covers?|hinges?|cushions?|pads?|risers?|adapters?|adaptors?|reducers?|fasteners?|bolts?|screws?)\b|\b(?:potty|training|toddler|padded|cushioned)\b/i.test(subject);};
+ function sanitaryMaterial(value){
+  const stripParts=text=>text.replace(/\b(?:wood(?:en)?|plastic|polypropylene|metal|steel)[- ]+(?:hinges?|bolts?|screws?|fasteners?|mounts?|fittings?|covers?|cushions?|pads?)\b/gi,'').replace(/\b(?:non[- ]?|not\s+|no\s+)(?:wood(?:en)?|plastic)\b/gi,'');
+  const evidence=[stripParts(sanitaryPrimary(value).split(/[,;]/)[0])],materials='(?:wood(?:en)?|MDF|plastic|polypropylene|thermoplastic|duroplast)',qualifiers='(?:solid|mou?lded|engineered|premium|elongated|round|oval|adult|standard|replacement|slow[- ]close|soft[- ]close)';
+  const beforeSeat=new RegExp('\\b'+materials+'(?:[- ]+'+qualifiers+'){0,3}[- ]+(?:(?:toilet|lavatory|wc)[- ]+)?seats?\\b','gi'),afterSeat=new RegExp('\\bseats?\\s+(?:made\\s+(?:of|from)|constructed\\s+(?:of|from)|material\\s*[:=])\\s*(?:'+qualifiers+'\\s+){0,3}'+materials+'\\b','gi');
+  for(const rawClause of String(value||'').replace(/[‐‑–—]/g,'-').split(/[|,;]/)){
+   const clause=rawClause.split(/\bfor\b/i)[0].trim();
+   if(/^(?:hinges?|covers?|lids?|cushions?|pads?|bolts?|fasteners?|fittings?)\s+material\s*[:=]/i.test(clause))continue;
+   const specification=clause.match(/^(?:seat\s+)?material\s*[:=]\s*(.+)$/i);if(specification)evidence.push(stripParts(specification[1]));
+   for(const pattern of [beforeSeat,afterSeat])for(const match of clause.matchAll(pattern))evidence.push(stripParts(match[0]));
+  }
+  const text=evidence.join(' '),wood=/\b(?:wood(?:en)?|MDF)\b(?![- ]+(?:grain|look|effect|finish|colou?r)\b)/i.test(text),plastic=/\b(?:plastic|polypropylene|thermoplastic|duroplast)\b/i.test(text);return wood===plastic?null:wood?'wood':'plastic';}
+
  const rules=[
+  {family:'wood-toilet-seat',test:/\b(?:toilet|lavatory|wc)[- ]+seats?\b/i,when:t=>wholeToiletSeat(t)&&sanitaryMaterial(t)==='wood',marks:'Toilet Seat',description:'Wooden toilet seat',heading:'4421',chapter:'44',bestFit:true,assumption:'The invoice explicitly states wood or MDF for the finished toilet seat. Other articles of wood (4421) is selected, rather than plastic sanitary ware or general seating furniture; review if the seat is actually a different composite material.'},
+  {family:'plastic-toilet-seat',test:/\b(?:toilet|lavatory|wc)[- ]+seats?\b/i,when:t=>wholeToiletSeat(t)&&sanitaryMaterial(t)==='plastic',marks:'Toilet Seat',description:'Plastic toilet seat',heading:'3922',chapter:'39',assumption:'Plastic, polypropylene, thermoplastic or duroplast is explicitly stated for the seat. Heading 3922 covers plastic lavatory seats and covers; separately purchased fittings or textile covers are not treated as the complete seat.'},
   // Identify the bought component before the vehicle mentioned in compatibility
   // text. A lamp housing, cover or switch is not the complete lighting unit.
   {family:'vehicle-signal-lights',test:/\b(?:turn signals?|direction indicators?|indicator lights?|running lights?)\b/i,when:t=>/\b(?:motorcycle|scooter|bicycle|bike|vehicle|automotive|car|truck|handlebar)\b/i.test(t)&&/\b(?:LED|lights?|lamps?)\b/i.test(t)&&! /\b(?:covers?|lenses|housings?|switch(?:es)?|relays|brackets?|mounts?|wiring|cables?)\b/i.test(t.split(/\bfor\b|\bwith\b|\|/i)[0]),marks:'Turn Signal Lights',description:'Electrical vehicle turn-signal or running-light apparatus',heading:'8512',chapter:'85'},
