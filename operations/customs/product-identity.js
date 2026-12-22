@@ -1,6 +1,10 @@
 /* Shared, object-first goods identification. Attributes and compatibility text do not replace the article. */
 (()=>{
  const rules=[
+  // Identify the bought component before the vehicle mentioned in compatibility
+  // text. A lamp housing, cover or switch is not the complete lighting unit.
+  {family:'vehicle-signal-lights',test:/\b(?:turn signals?|direction indicators?|indicator lights?|running lights?)\b/i,when:t=>/\b(?:motorcycle|scooter|bicycle|bike|vehicle|automotive|car|truck|handlebar)\b/i.test(t)&&/\b(?:LED|lights?|lamps?)\b/i.test(t)&&! /\b(?:covers?|lenses|housings?|switch(?:es)?|relays|brackets?|mounts?|wiring|cables?)\b/i.test(t.split(/\bfor\b|\bwith\b|\|/i)[0]),marks:'Turn Signal Lights',description:'Electrical vehicle turn-signal or running-light apparatus',heading:'8512',chapter:'85'},
+  {family:'rubber-handlebar-grips',test:/\bhandlebar\s+grips?\b/i,when:t=>/\brubber\b/i.test(t)&&!/\b(?:hard rubber|TPR|thermoplastic|silicone|heated|heating|electric)\b/i.test(t)&&! /\b(?:covers?|guards?|adhesive|glue|cleaners?)\b/i.test(t.split(/\bfor\b|\bwith\b|\|/i)[0]),marks:'Rubber Handlebar Grips',description:'Rubber handlebar grips',heading:'4016',chapter:'40',bestFit:true,assumption:'The invoice states rubber. The grips are treated as vulcanized rubber articles other than hard rubber; verify if the material is a thermoplastic or another construction. Vehicle compatibility does not make them a complete motorcycle.'},
   {family:'synthetic-hair-extensions',test:/synthetic.*(?:braiding hair|hair extensions)|(?:braiding hair|hair extensions).*synthetic/i,marks:'Braiding Hair',description:'Synthetic hair extensions',heading:'6704',chapter:'67'},
   {family:'washing-machine',test:/washing machine|(?:front|top) load washer/i,marks:'Washing Machine',description:'Household or laundry-type washing machine',heading:'8450',chapter:'84'},
   {family:'laundry-dryer',test:/front load electric dryer|(?:clothes|tumble) dryer/i,marks:'Electric Dryer',description:'Laundry drying machine',heading:'8451',chapter:'84'},

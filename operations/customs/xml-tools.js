@@ -77,12 +77,24 @@
   parent.insertBefore(node,before);return node;
  }
  const ensure=(parent,name,before=null)=>child(parent,name,{optional:true})||createChild(parent,name,before);
- function applyPackageCounts(doc,total,rows,options={}){
+ function includedGoods(rows){if(!Array.isArray(rows))throw Error('Goods lines must be a list.');return rows.filter(row=>row?.include!==false);}
+ function goodsPackageCounts(rows,{allowUnknown=false}={}){
+  const included=includedGoods(rows),counts=included.map((row,index)=>{
+   const value=row?.qty,text=typeof value==='string'?value.trim():value;
+   const count=typeof text==='string'&&/^\d+(?:\.0+)?$/.test(text)?whole(Number(text),{positive:true}):whole(text,{positive:true});
+   if(count===null&&!allowUnknown)throw Error('Line '+(index+1)+': quantity must be a positive whole number for package totals.');
+   return count;
+  });
+  const unknown=counts.some(count=>count===null),sum=counts.reduce((total,count)=>total+(count??0),0);
+  if(!Number.isSafeInteger(sum))throw Error('The goods-line package total exceeds supported whole-number precision.');
+  return {total:unknown?null:sum,counts,source:unknown?'unresolved-goods-quantities':'goods-quantities'};
+ }
+ function writePackageCounts(doc,rows,allocation,options={}){
   if(doc?.nodeType!==9||doc.documentElement?.localName!=='ASYCUDA')throw Error('Use an ASYCUDA XML document for package counts.');
   if(options.kind&&(options.kind.verified!==true||!options.kind.code||!options.kind.name))throw Error('A verified carrier package kind is required.');
   const asycuda=doc.documentElement,sad=child(asycuda,'SAD'),items=elements(child(asycuda,'Items')).filter(node=>matches(node,'Item',node.parentNode));
   if(!Array.isArray(rows)||items.length!==rows.length)throw Error('Package allocation must match every generated goods line.');
-  const allocation=allocatePackages(total,rows,options),properties=child(sad,'Properties');
+  const properties=child(sad,'Properties');
   let nbers=child(properties,'Nbers',{optional:true});const numbers=child(properties,'Numbers',{optional:true});
   if(nbers&&numbers)throw Error('The XML contains two conflicting package totals sections.');
   if(!nbers&&numbers){nbers=createChild(properties,'Nbers',numbers);for(const attr of Array.from(numbers.attributes))nbers.setAttributeNS(attr.namespaceURI,attr.name,attr.value);while(numbers.firstChild)nbers.appendChild(numbers.firstChild);numbers.remove();}
@@ -96,5 +108,11 @@
   });
   return allocation;
  }
- root.SepsCustomsXML={convertIM7ToIM4,allocatePackages,applyPackageCounts};
+ function applyPackageCounts(doc,total,rows,options={}){
+  return writePackageCounts(doc,rows,allocatePackages(total,rows,options),options);
+ }
+ function applyGoodsPackageCounts(doc,rows,options={}){
+  return writePackageCounts(doc,includedGoods(rows),goodsPackageCounts(rows,options),options);
+ }
+ root.SepsCustomsXML={convertIM7ToIM4,allocatePackages,applyPackageCounts,goodsPackageCounts,applyGoodsPackageCounts};
 })(typeof globalThis!=='undefined'?globalThis:window);
